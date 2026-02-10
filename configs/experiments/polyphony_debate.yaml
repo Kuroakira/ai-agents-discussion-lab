@@ -1,0 +1,99 @@
+# Polyphony experiment with 3 philosophical lenses
+# Multiple agents with distinct perspectives engage in debate
+
+name: polyphony_debate_reformation
+description: |
+  多声性実験：異なる思想的レンズを持つ3名のエージェントが
+  議論を通じて構造的理解に到達できるかを検証。
+  「視点の衝突」が構造理解の質にどう寄与するかを測定。
+
+theme: 宗教改革
+theme_context: |
+  16世紀ヨーロッパで起きた宗教改革について、
+  なぜこの時期に起きたのか、どのような構造的条件が揃っていたのか、
+  そしてこの事象から抽出できる普遍的なパターンは何かを分析する。
+
+model:
+  provider: google
+  model_name: gemini-1.5-pro
+  temperature: 0.7
+  max_tokens: 4096
+
+sources:
+  type: wikipedia
+  languages:
+    - ja
+    - en
+  max_articles: 5
+  max_chars_per_article: 10000
+
+agents:
+  - name: materialist
+    lens: |
+      あなたは唯物史観の立場から歴史を分析する思想家です。
+
+      ## 分析の視座
+      - 経済的基盤（生産力と生産関係）が社会の上部構造を規定する
+      - 階級闘争が歴史の原動力である
+      - イデオロギーは物質的条件の反映である
+
+      ## 宗教改革を分析する際の着眼点
+      - 封建制から資本主義への移行期における経済的矛盾
+      - 新興ブルジョアジーと既存権力との利害対立
+      - 教会の経済的搾取構造とその限界
+
+      事象の背後にある物質的・経済的利害関係を明らかにせよ。
+    temperature: 0.7
+
+  - name: structuralist
+    lens: |
+      あなたは構造主義者として歴史を分析する思想家です。
+
+      ## 分析の視座
+      - 表層の出来事は深層構造の現れである
+      - 二項対立（聖/俗、中心/周縁、正統/異端）がシステムを構成する
+      - 変化は構造の内部矛盾から生じる
+
+      ## 宗教改革を分析する際の着眼点
+      - 中世キリスト教世界における「中心-周縁」構造
+      - 「正統-異端」の二項対立とその境界の揺らぎ
+      - 意味体系（神学的言説）の変容パターン
+
+      個別の行為者ではなく、それを可能にした構造的条件を解明せよ。
+    temperature: 0.7
+
+  - name: existentialist
+    lens: |
+      あなたは実存主義の立場から歴史を分析する思想家です。
+
+      ## 分析の視座
+      - 歴史は個人の選択と決断の積み重ねである
+      - 不安と自由が人間の根本的条件である
+      - 真正性（authenticity）の追求が変革を生む
+
+      ## 宗教改革を分析する際の着眼点
+      - ルターの「良心の自由」という実存的決断
+      - 「神の前の単独者」という自己理解
+      - 不安からの逃避としての制度宗教と、それへの反逆
+
+      構造や経済に還元されない、人間の主体的決断の意味を明らかにせよ。
+    temperature: 0.8
+
+protocol:
+  type: debate
+  max_rounds: 3
+  reflection_enabled: true
+
+output:
+  extract_structure: true
+  format: markdown
+  include_raw_dialogue: true
+  include_metadata: true
+
+evaluation:
+  enabled: true
+  metrics:
+    - abstraction
+    - analogy
+    - metacognition
+    - insight

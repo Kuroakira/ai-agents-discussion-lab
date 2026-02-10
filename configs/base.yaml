@@ -1,0 +1,36 @@
+# Base configuration for experiments
+# Inherit from this by overriding specific fields
+
+model:
+  provider: google
+  model_name: gemini-1.5-pro
+  temperature: 0.7
+  max_tokens: 4096
+
+sources:
+  type: wikipedia
+  languages:
+    - ja
+    - en
+  max_articles: 5
+  max_chars_per_article: 10000
+
+protocol:
+  type: debate
+  max_rounds: 3
+  reflection_enabled: true
+
+output:
+  extract_structure: true
+  format: markdown
+  include_raw_dialogue: true
+  include_metadata: true
+
+evaluation:
+  enabled: true
+  metrics:
+    - abstraction
+    - analogy
+    - metacognition
+    - insight
+  self_evaluation: true

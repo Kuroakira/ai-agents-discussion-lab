@@ -1,0 +1,49 @@
+# Solo agent experiment (baseline)
+# Single agent with neutral lens, Wikipedia only
+
+name: solo_wikipedia_reformation
+description: |
+  ベースライン実験：単一の中立的エージェントがWikipediaのみを参照して
+  構造分析を行う。多声性との比較対照として使用。
+
+theme: 宗教改革
+theme_context: |
+  16世紀ヨーロッパで起きた宗教改革について、
+  なぜこの時期に起きたのか、どのような構造的条件が揃っていたのか、
+  そしてこの事象から抽出できる普遍的なパターンは何かを分析する。
+
+model:
+  provider: google
+  model_name: gemini-1.5-pro
+  temperature: 0.7
+  max_tokens: 4096
+
+sources:
+  type: wikipedia
+  languages:
+    - ja
+    - en
+  max_articles: 5
+  max_chars_per_article: 10000
+
+# Empty agents = single default neutral analyst
+agents: []
+
+protocol:
+  type: debate
+  max_rounds: 3
+  reflection_enabled: false
+
+output:
+  extract_structure: true
+  format: markdown
+  include_raw_dialogue: true
+  include_metadata: true
+
+evaluation:
+  enabled: true
+  metrics:
+    - abstraction
+    - analogy
+    - metacognition
+    - insight
