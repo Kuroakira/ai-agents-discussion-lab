@@ -9,7 +9,7 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
-from src.core.config import ExperimentConfig, load_config
+from src.core.config import ExperimentConfig, load_config, save_config
 from src.core.graph import run_experiment
 from src.evaluation.metrics import StructureEvaluator
 from src.output import MarkdownFormatter
@@ -91,12 +91,20 @@ async def _run_experiment(
     formatter = MarkdownFormatter()
     output = formatter.format(config, final_state, eval_result)
 
-    output_dir.mkdir(parents=True, exist_ok=True)
     timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    output_path = output_dir / f"{config.name}_{timestamp}.md"
+    experiment_dir = output_dir / f"{config.name}_{timestamp}"
+    experiment_dir.mkdir(parents=True, exist_ok=True)
 
-    output_path.write_text(output, encoding="utf-8")
-    console.print(f"\n[green]Output saved to:[/green] {output_path}")
+    # Save result and config together
+    result_path = experiment_dir / "result.md"
+    config_path = experiment_dir / "config.yaml"
+
+    result_path.write_text(output, encoding="utf-8")
+    save_config(config, config_path)
+
+    console.print(f"\n[green]Output saved to:[/green] {experiment_dir}/")
+    console.print(f"  - result.md")
+    console.print(f"  - config.yaml")
 
 
 @app.command()
