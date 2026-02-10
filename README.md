@@ -16,43 +16,73 @@
 
 > 「単一の正解を保留し、複数の矛盾する文脈を並存させたまま、それらを貫くメタな構造を記述しようとする姿勢」
 
-## インストール
+## クイックスタート
+
+### 1. 前提条件
+
+- Python 3.11+
+- [uv](https://docs.astral.sh/uv/) (推奨) または pip
+
+### 2. セットアップ
 
 ```bash
 # リポジトリをクローン
 git clone https://github.com/yourname/ai-agents-discussion-lab.git
 cd ai-agents-discussion-lab
 
-# 依存関係をインストール
-pip install -e ".[dev]"
-
 # 環境変数を設定
 cp .env.example .env
-# .env を編集して GOOGLE_API_KEY を設定
+```
+
+`.env` を編集して API キーを設定:
+
+```
+GOOGLE_API_KEY=your-api-key-here
+```
+
+### 3. 依存関係のインストール
+
+```bash
+# uv を使用（推奨）
+uv sync
+
+# または pip を使用
+pip install -e ".[dev]"
+```
+
+### 4. 実験の実行
+
+```bash
+# サンプル実験を実行
+uv run python run_experiment.py run configs/experiments/polyphony_debate.yaml
+
+# または lab コマンドを使用
+uv run lab run configs/experiments/polyphony_debate.yaml
+
+# 評価をスキップして実行（高速）
+uv run lab run configs/experiments/solo_wikipedia.yaml --no-eval
+```
+
+### 5. 結果の確認
+
+実験結果は `outputs/{実験名}_{タイムスタンプ}/` に保存されます:
+
+```
+outputs/polyphony_debate_reformation_20240210_143025/
+├── result.md      # 実験結果（議論ログ、評価スコア等）
+└── config.yaml    # 実行時の設定（再現用）
 ```
 
 ## 使い方
 
-### 実験設定の作成
+### 新しい実験設定の作成
 
 ```bash
 # テンプレートから新しい実験設定を生成
-lab init my_experiment "資本主義の誕生"
+uv run lab init my_experiment "資本主義の誕生"
 ```
 
-### 実験の実行
-
-```bash
-# 実験を実行
-lab run configs/experiments/polyphony_debate.yaml
-
-# 評価をスキップして実行
-lab run configs/experiments/solo_wikipedia.yaml --no-eval
-```
-
-### 出力
-
-実験結果は `outputs/` ディレクトリにMarkdown形式で保存されます。
+生成された `configs/experiments/my_experiment.yaml` を編集して、エージェントの視点やプロトコルをカスタマイズできます。
 
 ## 実験パラメータ
 
